@@ -1,0 +1,55 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_print_uninteger.c                               :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: syarham <syarham@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2023/10/26 22:52:10 by syarham           #+#    #+#             */
+/*   Updated: 2023/10/26 22:56:20 by syarham          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+
+#include "ft_printf.h"
+
+
+static int	add_to_array(char *array, unsigned int nbr);
+
+int	ft_unsigned_fd(unsigned int n, int fd)
+{
+	unsigned int	nbr;
+	char			array[10];
+	int				i;
+	int				len;
+
+	nbr = n;
+	len = 0;
+	if (nbr == 0)
+	{	
+		ft_putchar_fd('0', fd);
+		len = 1;
+		return (len);
+	}
+	i = add_to_array(array, nbr);
+	len += i;
+	while (--i >= 0)
+		write(fd, &array[i--], 1);
+	return (len);
+}
+
+static int	add_to_array(char *array, unsigned int nbr)
+{
+	int		i;
+	char	c;
+
+	i = 0;
+	while (nbr)
+	{
+		c = (nbr % 10) + '0';
+		array[i] = c;
+		nbr /= 10;
+		i++;
+	}
+	return (i);
+}
